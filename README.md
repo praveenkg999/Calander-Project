@@ -1,2 +1,2 @@
-# Cp
-Calender 
+# Telugu Calendar Project
+Calendar 
