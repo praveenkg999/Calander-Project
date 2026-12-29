@@ -24,7 +24,7 @@ jobs:
           android {
             namespace 'com.sritelugu.cal'
             compileSdk 34
-            defaultConfig { applicationId 'com.sritelugu.cal'; minSdk 24; targetSdk 34; versionCode 46; versionName '4.6' }
+            defaultConfig { applicationId 'com.sritelugu.cal'; minSdk 24; targetSdk 34; versionCode 53; versionName '5.2' }
           }
           EOT
           cat > app/src/main/AndroidManifest.xml <<'EOT'
@@ -55,18 +55,17 @@ jobs:
             }
           }
           EOT
-      - name: Logo
+      - name: Icon
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-core imagemagick
+          sudo apt-get install -y imagemagick
           R=app/src/main/res
           mkdir -p $R/mipmap-xxxhdpi $R/mipmap-anydpi-v26 $R/drawable-xxxhdpi $R/values
-          F=/usr/share/fonts/truetype/noto/NotoSansTelugu-Bold.ttf
-          convert -size 432x432 xc:none -fill none -stroke '#D7A83E' -strokewidth 10 -draw 'circle 216,216 216,88' -stroke none -fill '#FFF7E8' -font $F -pointsize 150 -gravity center -annotate +0+0 'అ' $R/drawable-xxxhdpi/logo.png
-          convert $R/drawable-xxxhdpi/logo.png -background '#741B24' -flatten -gravity center -crop 288x288+0+0 +repage -resize 192x192 $R/mipmap-xxxhdpi/ic_launcher.png
-          echo '<resources><color name="maroon">#741B24</color></resources>' > $R/values/colors.xml
-          echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/maroon"/><foreground android:drawable="@drawable/logo"/></adaptive-icon>' > $R/mipmap-anydpi-v26/ic_launcher.xml
+          convert icon.png -resize 432x432! $R/drawable-xxxhdpi/scene.png
+          convert $R/drawable-xxxhdpi/scene.png -gravity center -crop 288x288+0+0 +repage -resize 192x192 $R/mipmap-xxxhdpi/ic_launcher.png
+          echo '<resources><color name="clear">#00000000</color></resources>' > $R/values/colors.xml
+          echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/scene"/><foreground android:drawable="@color/clear"/></adaptive-icon>' > $R/mipmap-anydpi-v26/ic_launcher.xml
       - run: gradle assembleDebug
-      - run: gh release create apk-${{ github.run_id }}-${{ github.run_attempt }} app/build/outputs/apk/debug/app-debug.apk --title v4.6 --notes APK --latest
+      - run: gh release create apk-${{ github.run_id }}-${{ github.run_attempt }} app/build/outputs/apk/debug/app-debug.apk --title v5.2 --notes APK --latest
         env:
           GH_TOKEN: ${{ github.token }}
