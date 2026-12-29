@@ -24,7 +24,7 @@ jobs:
           android {
             namespace 'com.sritelugu.cal'
             compileSdk 34
-            defaultConfig { applicationId 'com.sritelugu.cal'; minSdk 24; targetSdk 34; versionCode 53; versionName '5.2' }
+            defaultConfig { applicationId 'com.sritelugu.cal'; minSdk 24; targetSdk 34; versionCode 60; versionName '6.0' }
           }
           EOT
           cat > app/src/main/AndroidManifest.xml <<'EOT'
@@ -66,6 +66,6 @@ jobs:
           echo '<resources><color name="clear">#00000000</color></resources>' > $R/values/colors.xml
           echo '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/scene"/><foreground android:drawable="@color/clear"/></adaptive-icon>' > $R/mipmap-anydpi-v26/ic_launcher.xml
       - run: gradle assembleDebug
-      - run: gh release create apk-${{ github.run_id }}-${{ github.run_attempt }} app/build/outputs/apk/debug/app-debug.apk --title v5.2 --notes APK --latest
+      - run: gh release create apk-${{ github.run_id }}-${{ github.run_attempt }} app/build/outputs/apk/debug/app-debug.apk --title v6.0 --notes APK --latest
         env:
           GH_TOKEN: ${{ github.token }}
